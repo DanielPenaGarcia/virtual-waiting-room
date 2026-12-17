@@ -1,0 +1,48 @@
+# Local infrastructure. See docs/02-architecture.md ("Local infrastructure").
+# Values come from .env (copy .env.example). The app containers arrive in later issues.
+name: virtual-waiting-room
+
+services:
+  redis:
+    image: redis:8-alpine
+    # BullMQ requires noeviction: any other policy can silently delete jobs.
+    # AOF persistence keeps queue state across restarts.
+    command:
+      - redis-server
+      - --appendonly
+      - 'yes'
+      - --maxmemory-policy
+      - noeviction
+    ports:
+      - '${REDIS_PORT:-6379}:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-waiting_room}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-waiting_room}
+      POSTGRES_DB: ${POSTGRES_DB:-waiting_room}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      # PostgreSQL 18 images keep data under /var/lib/postgresql/<major>/docker.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  postgres-data:

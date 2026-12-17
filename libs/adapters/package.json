@@ -18,9 +18,36 @@
     "tags": [
       "type:adapters",
       "scope:shared"
-    ]
+    ],
+    "targets": {
+      "db-generate": {
+        "command": "pnpm exec drizzle-kit generate --config drizzle.config.ts",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "db-migrate": {
+        "command": "pnpm exec drizzle-kit migrate --config drizzle.config.ts",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "db-studio": {
+        "continuous": true,
+        "command": "pnpm exec drizzle-kit studio --config drizzle.config.ts",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
   },
   "dependencies": {
-    "@waiting-room/core": "workspace:*"
+    "@waiting-room/core": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11"
   }
 }

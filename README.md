@@ -17,6 +17,9 @@ A reusable virtual waiting room service: an Express API puts users in a fair que
 ```sh
 corepack enable
 pnpm install
+cp .env.example .env
+docker compose up -d --wait        # Redis 8 and PostgreSQL 18
+pnpm nx run adapters:db-migrate    # apply database migrations
 pnpm nx serve api         # http://localhost:3333/health
 pnpm nx serve dashboard   # http://localhost:4200
 pnpm nx serve admitter
@@ -27,6 +30,8 @@ pnpm nx serve admitter
 ```sh
 pnpm nx run-many -t lint typecheck build
 pnpm nx graph
+pnpm nx run adapters:db-generate --name=<change>   # new migration after editing the schema
+pnpm nx run adapters:db-studio                     # browse the database
 ```
 
 ## Structure
