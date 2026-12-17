@@ -14,6 +14,7 @@ Rules that all code in this repository must follow. If a rule changes, change it
 ## Environment
 
 - Node.js 22 LTS (pinned in `.nvmrc` and `engines`).
+- `testcontainers` is pinned to 11.x: version 12 needs Node 22.19 or later. After moving everyone to a newer Node 22 (`nvm install 22`), it can be upgraded.
 - Docker and Docker Compose for local infrastructure (`docker compose up -d --wait`).
 
 ## Configuration

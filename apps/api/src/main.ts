@@ -1,7 +1,6 @@
 // Composition root: reads the config, creates the adapters and starts the HTTP server.
-import express from 'express';
-import { DOMAIN_NAME } from '@waiting-room/core';
 import { createDatabase } from '@waiting-room/adapters';
+import { createApp } from './app';
 import { ConfigError, loadConfig, type Config } from './config';
 
 function readConfig(): Config {
@@ -19,16 +18,7 @@ function readConfig(): Config {
 const config = readConfig();
 const database = createDatabase(config.databaseUrl);
 
-const app = express();
-
-app.get('/health', async (_req, res) => {
-  const postgresUp = await database.ping();
-  res.status(postgresUp ? 200 : 503).send({
-    status: postgresUp ? 'ok' : 'degraded',
-    service: DOMAIN_NAME,
-    postgres: postgresUp ? 'up' : 'down',
-  });
-});
+const app = createApp({ isDatabaseUp: () => database.ping() });
 
 const port = config.apiPort;
 const server = app.listen(port, async (error?: Error) => {

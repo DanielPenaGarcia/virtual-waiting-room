@@ -56,7 +56,10 @@
         "dependsOn": [
           "^build"
         ]
-      }
+      },
+      "test": {},
+      "test-integration": {},
+      "test-coverage": {}
     },
     "tags": [
       "type:app",

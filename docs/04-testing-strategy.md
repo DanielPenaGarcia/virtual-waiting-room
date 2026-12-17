@@ -17,6 +17,27 @@ Prove the service is correct under load and concurrency, not just that it "works
 | End-to-end                   | Playwright                              |
 | Load                         | k6                                      |
 
+## Running the tests
+
+| Command                 | What it runs                                                          | Needs Docker |
+| ----------------------- | --------------------------------------------------------------------- | ------------ |
+| `pnpm test`             | Unit tests of every project (`nx run-many -t test`).                  | No           |
+| `pnpm test:integration` | Integration tests against real Redis 8 and PostgreSQL 18.             | Yes          |
+| `pnpm test:coverage`    | Unit and integration tests with coverage; fails below the thresholds. | Yes          |
+
+For one project: `pnpm nx test api`, `pnpm nx test-integration adapters` or `pnpm nx test-coverage core`. Coverage reports (HTML and lcov) go to `coverage/<project path>/`.
+
+## Writing tests
+
+- **File names decide the level:** `*.spec.ts(x)` is a unit test, `*.int.spec.ts` is an integration test. Both live next to the code they test.
+- **Shared configuration:** every project's `vitest.config.mts` calls `defineProjectConfig()` from `tools/vitest/project-config.mts`, which defines the `<project>:unit` and `<project>:integration` Vitest projects and the coverage thresholds.
+- **Imports are explicit:** `import { describe, expect, it } from 'vitest'`. There are no globals.
+- **Domain helpers** come from `@waiting-room/core/testing`: `FakeClock`, `makeRoom()`, `makeTicket()` and `resetFactories()`.
+- **Real infrastructure:** integration runs start Redis 8 and PostgreSQL 18 once per run with Testcontainers (`@waiting-room/adapters/testing`) and apply the Drizzle migrations. Read the connection URLs with `inject('redisUrl')` and `inject('databaseUrl')`, after `import type {} from '@waiting-room/adapters/testing'` for the types. Projects without integration tests never start containers.
+- **HTTP tests:** build the app with `createApp(dependencies)` from `apps/api/src/app.ts` and drive it with Supertest. No port is opened.
+- **Dashboard tests** run in jsdom with React Testing Library and the jest-dom matchers (`toBeInTheDocument()`).
+- **Coverage leaves out** composition roots (`src/main.ts`), barrel files (`index.ts`) and test helpers (`src/testing/`).
+
 ## Levels
 
 ### 1. Unit (domain)

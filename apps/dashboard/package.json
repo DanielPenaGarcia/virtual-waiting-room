@@ -7,7 +7,12 @@
     "tags": [
       "type:app",
       "scope:dashboard"
-    ]
+    ],
+    "targets": {
+      "test": {},
+      "test-integration": {},
+      "test-coverage": {}
+    }
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

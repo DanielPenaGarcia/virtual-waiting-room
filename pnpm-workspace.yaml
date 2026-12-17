@@ -11,3 +11,8 @@ allowBuilds:
   unrs-resolver: false
   esbuild: false
   core-js-pure: false
+  # testcontainers dependencies: optional native addons and a postinstall that
+  # local Docker access does not need. Denied explicitly.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false

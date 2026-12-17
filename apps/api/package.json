@@ -73,7 +73,10 @@
             "buildTarget": "api:build:production"
           }
         }
-      }
+      },
+      "test": {},
+      "test-integration": {},
+      "test-coverage": {}
     },
     "tags": [
       "type:app",
