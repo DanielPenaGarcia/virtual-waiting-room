@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/api"
+    },
+    {
+      "path": "./apps/admitter"
+    },
+    {
+      "path": "./libs/core"
+    },
+    {
+      "path": "./libs/adapters"
+    },
+    {
+      "path": "./apps/dashboard"
+    }
+  ],
+  "compilerOptions": {}
+}

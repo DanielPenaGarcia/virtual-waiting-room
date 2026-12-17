@@ -1,0 +1,16 @@
+{
+  "name": "@waiting-room/dashboard",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "dashboard",
+    "tags": [
+      "type:app",
+      "scope:dashboard"
+    ]
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
