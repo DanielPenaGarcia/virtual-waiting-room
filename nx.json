@@ -11,7 +11,10 @@
       "!{projectRoot}/eslint.config.mjs",
       "!{projectRoot}/test-setup.[jt]s"
     ],
-    "sharedGlobals": []
+    "sharedGlobals": [
+      "{workspaceRoot}/tools/vitest/**/*",
+      "{workspaceRoot}/.nvmrc"
+    ]
   },
   "plugins": [
     {

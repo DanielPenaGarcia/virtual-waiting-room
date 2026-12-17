@@ -23,14 +23,14 @@ jobs:
     name: Format, lint, typecheck, build and unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # nx affected compares against the base commit
 
       # Version comes from "packageManager" in package.json.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -38,7 +38,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       # Sets NX_BASE and NX_HEAD for nx affected.
-      - uses: nrwl/nx-set-shas@v4
+      - uses: nrwl/nx-set-shas@v5
 
       - run: pnpm nx format:check
       - run: pnpm nx affected -t lint typecheck build test
@@ -72,20 +72,20 @@ jobs:
       TEST_REDIS_URL: redis://localhost:6379
       TEST_DATABASE_URL: postgres://waiting_room:waiting_room@localhost:5432/waiting_room
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
 
-      - uses: nrwl/nx-set-shas@v4
+      - uses: nrwl/nx-set-shas@v5
 
       # Service containers cannot take a command, so apply the settings from
       # docker-compose.yaml here. BullMQ requires noeviction.
@@ -104,7 +104,7 @@ jobs:
 
       - name: Upload coverage reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/
