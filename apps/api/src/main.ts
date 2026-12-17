@@ -1,13 +1,36 @@
+// Composition root: reads the config, creates the adapters and starts the HTTP server.
 import express from 'express';
 import { DOMAIN_NAME } from '@waiting-room/core';
+import { createDatabase } from '@waiting-room/adapters';
+import { ConfigError, loadConfig, type Config } from './config';
+
+function readConfig(): Config {
+  try {
+    return loadConfig();
+  } catch (error) {
+    if (error instanceof ConfigError) {
+      console.error(error.message);
+      process.exit(1);
+    }
+    throw error;
+  }
+}
+
+const config = readConfig();
+const database = createDatabase(config.databaseUrl);
 
 const app = express();
 
-app.get('/health', (_req, res) => {
-  res.send({ status: 'ok', service: DOMAIN_NAME });
+app.get('/health', async (_req, res) => {
+  const postgresUp = await database.ping();
+  res.status(postgresUp ? 200 : 503).send({
+    status: postgresUp ? 'ok' : 'degraded',
+    service: DOMAIN_NAME,
+    postgres: postgresUp ? 'up' : 'down',
+  });
 });
 
-const port = process.env.PORT || 3333;
+const port = config.apiPort;
 const server = app.listen(port, async (error?: Error) => {
   // A failed listen also reaches the 'error' listener below
   if (error) {
@@ -34,3 +57,10 @@ server.on('error', (error) => {
     process.exit(1);
   }
 });
+
+async function shutdown() {
+  server.close();
+  await database.close();
+}
+process.once('SIGINT', () => void shutdown());
+process.once('SIGTERM', () => void shutdown());

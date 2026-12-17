@@ -14,7 +14,18 @@ Rules that all code in this repository must follow. If a rule changes, change it
 ## Environment
 
 - Node.js 22 LTS (pinned in `.nvmrc` and `engines`).
-- Docker and Docker Compose for local infrastructure.
+- Docker and Docker Compose for local infrastructure (`docker compose up -d --wait`).
+
+## Configuration
+
+- Every setting comes from environment variables, listed in `.env.example`. Copy it to `.env` for local development; `.env` is never committed.
+- Each app validates its variables with Zod when it starts (`apps/api/src/config.ts`) and exits with a list of problems if any are missing or invalid. Code reads the typed config object, never `process.env` directly.
+- A new variable goes into the Zod schema and `.env.example` in the same change.
+
+## Database
+
+- Drizzle ORM and `drizzle-kit`. Schema changes: edit `schema.ts`, run `pnpm nx run adapters:db-generate --name=<change>`, review the SQL and commit it.
+- Runtime npm dependencies used by an app go in the root `package.json` too (like `express` and `pg`). Nx only keeps packages from the root `node_modules` out of the server bundle.
 
 ## Nx
 
