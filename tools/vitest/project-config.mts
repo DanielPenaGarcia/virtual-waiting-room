@@ -54,7 +54,7 @@ export function defineProjectConfig({
       coverage: {
         provider: 'v8',
         reportsDirectory: join(workspaceRoot, 'coverage', projectPath),
-        reporter: ['text', 'html', 'lcov'],
+        reporter: ['text', 'html', 'lcov', 'json-summary'],
         include: ['src/**/*.{ts,tsx}'],
         exclude: [
           'src/**/*.spec.{ts,tsx}',
