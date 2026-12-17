@@ -88,11 +88,23 @@ For one project: `pnpm nx test api`, `pnpm nx test-integration adapters` or `pnp
 
 ## In CI
 
-| When                        | What runs                                                       |
-| --------------------------- | --------------------------------------------------------------- |
-| Every push and pull request | Lint, typecheck, unit, integration, API, frontend and coverage. |
-| Pull request to `main`      | Also end-to-end with Playwright.                                |
-| Manual                      | k6 load tests.                                                  |
+The workflow is `.github/workflows/ci.yml`. It runs on every pull request and on every push to `main`, and only for the projects a change affects (`nx affected`).
+
+| Job                                           | What runs                                                                                                                                                                                                                    |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Format, lint, typecheck, build and unit tests | `nx format:check`, then `nx affected -t lint typecheck build test`.                                                                                                                                                          |
+| Integration tests and coverage                | `nx affected -t test-coverage` against Redis 8 and PostgreSQL 18 service containers. Fails below the coverage thresholds. Posts a coverage table to the job summary and uploads the HTML reports as the `coverage` artifact. |
+| Pull request to `main` (PER-27)               | End-to-end tests with Playwright, once they exist.                                                                                                                                                                           |
+| Manual (PER-18)                               | k6 load tests.                                                                                                                                                                                                               |
+
+In CI, integration tests use the workflow's service containers instead of Testcontainers: the job sets `TEST_REDIS_URL` and `TEST_DATABASE_URL`, and the test setup uses existing servers whenever both are set. The same works locally against Docker Compose:
+
+```sh
+docker compose up -d --wait
+TEST_REDIS_URL=redis://localhost:6379 \
+TEST_DATABASE_URL=postgres://waiting_room:waiting_room@localhost:5432/waiting_room \
+pnpm test:integration
+```
 
 ## Conventions
 

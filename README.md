@@ -1,5 +1,7 @@
 # Virtual Waiting Room
 
+[![CI](https://github.com/DanielPenaGarcia/virtual-waiting-room/actions/workflows/ci.yml/badge.svg)](https://github.com/DanielPenaGarcia/virtual-waiting-room/actions/workflows/ci.yml)
+
 A reusable virtual waiting room service: an Express API puts users in a fair queue and admits them at a controlled rate, and a React dashboard shows the queue in real time.
 
 > Full README in PER-20. Until then, the documentation lives in [`docs/`](./docs/README.md).
@@ -29,6 +31,9 @@ pnpm nx serve admitter
 
 ```sh
 pnpm nx run-many -t lint typecheck build
+pnpm test                 # unit tests
+pnpm test:integration     # needs Docker
+pnpm test:coverage        # needs Docker; fails below the thresholds
 pnpm nx graph
 pnpm nx run adapters:db-generate --name=<change>   # new migration after editing the schema
 pnpm nx run adapters:db-studio                     # browse the database
