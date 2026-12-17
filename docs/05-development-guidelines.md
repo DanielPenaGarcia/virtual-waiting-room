@@ -22,11 +22,11 @@ Rules that all code in this repository must follow. If a rule changes, change it
 - New projects are created with Nx generators, not by hand.
 - Each project has `type:*` and `scope:*` tags. The `@nx/enforce-module-boundaries` rule enforces them:
 
-| Tag             | May depend on                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `type:app`      | `type:core`, `type:adapters`                                                                                       |
-| `type:adapters` | `type:core`                                                                                                        |
-| `type:core`     | Nothing in the monorepo, no frameworks (Express, React) and no infrastructure libraries (Valkey, PostgreSQL, JWT). |
+| Tag             | May depend on                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `type:app`      | `type:core`, `type:adapters`                                                                                              |
+| `type:adapters` | `type:core`                                                                                                               |
+| `type:core`     | Nothing in the monorepo, no frameworks (Express, React) and no infrastructure libraries (Redis, BullMQ, PostgreSQL, JWT). |
 
 The list of imports banned in `libs/core` lives in `eslint.config.mjs` (`bannedExternalImports`). When you add an infrastructure library, add it there too.
 
@@ -35,13 +35,15 @@ The list of imports banned in `libs/core` lives in `eslint.config.mjs` (`bannedE
 - Strict mode (`strict: true`) plus `noUncheckedIndexedAccess` and `noImplicitOverride`.
 - No explicit `any`. If you really need it, use `unknown` and validate with Zod.
 - ES modules across the repository.
-- External input (HTTP, environment variables, Valkey messages) is validated with Zod at the boundary.
+- External input (HTTP, environment variables, Redis messages, BullMQ job data) is validated with Zod at the boundary.
 
 ## Architecture
 
 - Ports & Adapters, see [Architecture](./02-architecture.md).
 - `libs/core` is pure TypeScript: no I/O, no `Date.now()` (use the `Clock` port), no direct `Math.random()`.
 - Manual dependency injection in each app's `main.ts`. No DI containers.
+- Redis access goes through `ioredis` only (the client BullMQ uses). Don't add `redis` (node-redis) or another client.
+- Background work goes through BullMQ queues, never `setInterval` or ad-hoc timers.
 
 ## Language
 

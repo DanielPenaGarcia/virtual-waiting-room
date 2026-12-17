@@ -4,7 +4,8 @@ Read `docs/` before changing code. The repository rules are in `docs/05-developm
 
 - **Use `pnpm`, never `npm`, `yarn` or `npx`** (`pnpm exec` / `pnpm dlx`). Run tasks with `pnpm nx ...`.
 - Everything in the repository is in English: code, comments, docs, commits and UI text.
-- `libs/core` is a pure domain: no Express, React, Valkey, PostgreSQL or I/O. Time comes from the `Clock` port.
+- `libs/core` is a pure domain: no Express, React, Redis, BullMQ, PostgreSQL or I/O. Time comes from the `Clock` port.
+- Redis 8 through `ioredis`; background work through BullMQ (see `docs/02-architecture.md`).
 - Strict TypeScript, no `any`. External input is validated with Zod.
 - Conventional Commits with the Linear issue ID: `feat(api): create room (PER-6)`.
 - If a change contradicts `docs/`, update the document in the same change.

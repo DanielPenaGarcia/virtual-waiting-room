@@ -8,14 +8,14 @@ Prove the service is correct under load and concurrency, not just that it "works
 
 ## Tools
 
-| Type                         | Tool                                   |
-| ---------------------------- | -------------------------------------- |
-| Unit and integration         | Vitest                                 |
-| HTTP tests                   | Supertest                              |
-| Real infrastructure in tests | Testcontainers (Valkey and PostgreSQL) |
-| Frontend                     | Vitest + React Testing Library + MSW   |
-| End-to-end                   | Playwright                             |
-| Load                         | k6                                     |
+| Type                         | Tool                                    |
+| ---------------------------- | --------------------------------------- |
+| Unit and integration         | Vitest                                  |
+| HTTP tests                   | Supertest                               |
+| Real infrastructure in tests | Testcontainers (Redis 8 and PostgreSQL) |
+| Frontend                     | Vitest + React Testing Library + MSW    |
+| End-to-end                   | Playwright                              |
+| Load                         | k6                                      |
 
 ## Levels
 
@@ -27,8 +27,8 @@ Prove the service is correct under load and concurrency, not just that it "works
 
 ### 2. Integration (adapters)
 
-- Run against real Valkey and PostgreSQL with Testcontainers.
-- Cover the Lua scripts, Pub/Sub and the repositories.
+- Run against real Redis 8 and PostgreSQL with Testcontainers.
+- Cover the Lua scripts, Pub/Sub, the BullMQ job schedulers and workers, and the repositories.
 - The same test suite runs against the in-memory adapter and the real one, to guarantee both honor the same port.
 
 ### 3. API (HTTP)

@@ -31,10 +31,10 @@ pnpm nx graph
 
 ## Structure
 
-| Project          | Description                                 |
-| ---------------- | ------------------------------------------- |
-| `apps/api`       | REST API (Express 5).                       |
-| `apps/admitter`  | Worker running the admission loop.          |
-| `apps/dashboard` | Dashboard (React + Vite + Tailwind).        |
-| `libs/core`      | Pure domain and ports.                      |
-| `libs/adapters`  | Adapters: Valkey, PostgreSQL, JWT, Pub/Sub. |
+| Project          | Description                                  |
+| ---------------- | -------------------------------------------- |
+| `apps/api`       | REST API (Express 5).                        |
+| `apps/admitter`  | BullMQ workers: admission, expiry and audit. |
+| `apps/dashboard` | Dashboard (React + Vite + Tailwind).         |
+| `libs/core`      | Pure domain and ports.                       |
+| `libs/adapters`  | Adapters: Redis, BullMQ, PostgreSQL, JWT.    |
